@@ -1,0 +1,7 @@
+{% set github = "https://github.com/saturncity" %}
+{% set linkedin = "https://www.linkedin.com/in/lenzj/" %}
+{% set x = "https://x.com/" %}
+{% set profiles = [("GitHub", "github", github), ("LinkedIn", "linkedin", linkedin), ("X.com", "x", x)] %}
+{% macro profile_link(url) -%}
+  href="{{ url }}"{% if url != x %} rel="me"{% endif %}
+{%- endmacro %}

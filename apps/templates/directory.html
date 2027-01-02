@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+      <div class="directory">
+        {% for root in sites if not root.parent %}
+        <section>
+          <h2>{{ root.host | upper }} CLUSTER</h2>
+          <ul>
+            <li><a href="{{ url(root) }}">[root] {{ root.host }}</a></li>
+            {% for member in sites if member.parent == root.key %}
+            <li><a href="{{ url(member) }}">{{ member.host }}</a></li>
+            {% endfor %}
+          </ul>
+        </section>
+        {% endfor %}
+      </div>
+{% endblock %}

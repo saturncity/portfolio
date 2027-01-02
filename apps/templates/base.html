@@ -1,0 +1,38 @@
+{% macro url(s) -%}
+  {% if local %}http://localhost:{{ s.port }}{% else %}https://{{ s.host }}{% endif %}
+{%- endmacro %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ site.title }} // {{ site.host }}{% endblock %}</title>
+    <meta name="description" content="{{ site.blurb }}">
+    {% if not site.deploy %}
+    <meta name="robots" content="noindex">
+    {% endif %}
+    <link rel="stylesheet" href="{% if not relative_assets %}/{% endif %}{{ stylesheet|safe }}">
+  </head>
+  <body id="top">
+    {% block page %}
+    <div class="scaffold">
+      <header>
+        <div><strong>[NODE_ONLINE]</strong> HOST: {{ site.host }}</div>
+        {% if site.parent %}
+        <a href="{{ url(home) }}">../{{ home.host }}</a>
+        {% else %}
+        <span>{{ site.host | upper }}</span>
+        {% endif %}
+      </header>
+      <main>
+        <h1>// {{ site.title }}</h1>
+        {% block content %}
+        <p>{{ site.blurb }}</p>
+        <p class="status">STATUS: SCAFFOLD. No content yet.</p>
+        {% endblock %}
+      </main>
+    </div>
+    {% endblock %}
+    {{ footer }}
+  </body>
+</html>

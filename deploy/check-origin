@@ -1,0 +1,20 @@
+#!/bin/sh
+# Run inside the read-only web container with docker compose exec -T web sh.
+set -eu
+while read -r _ _ key host; do
+  cd "/srv/$key"
+  css=$(sed -n 's|.*href="/\(assets/[^"]*\.css\)".*|\1|p' index.html)
+  test -n "$css"
+  for file in index.html robots.txt sitemap-index.xml sitemap-0.xml "$css" assets/*.woff2; do
+    case "$file" in
+      index.html) path=/ ;;
+      *) path="/$file" ;;
+    esac
+    wget -qO- --header="Host: $host" "http://web:8080$path" | cmp - "$file"
+  done
+  echo "$host OK"
+done </etc/caddy/routes.caddy
+
+for host in lenzj.art unknown.invalid; do
+  wget -SO /dev/null --header="Host: $host" http://web:8080/ 2>&1 | grep -q 'HTTP/1.1 404'
+done

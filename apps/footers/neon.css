@@ -1,0 +1,392 @@
+/* 04 — Closing Signature */
+
+.pf04 { border-top: 1px solid var(--line); }
+.pf04-in { padding: clamp(1rem, 2.8cqi, 2.25rem) clamp(1rem, 4cqi, 3.5rem) clamp(1.25rem, 3.5cqi, 2.75rem); }
+.pf04-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-bottom: clamp(0.9rem, 2.2cqi, 1.35rem);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+}
+.pf04-nav,
+.pf04-util,
+.pf04-social {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 1.1rem;
+}
+.pf04-util {
+  justify-content: space-between;
+  gap: 0.45rem 1.25rem;
+}
+.pf04-rail a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  min-height: 2rem;
+  color: var(--muted);
+  transition: color 160ms ease;
+}
+.pf04-nav a:first-child {
+  color: var(--ink);
+  font-weight: 500;
+}
+.pf04-rail a:hover,
+.pf04-rail a:focus-visible { color: var(--accent); }
+.pf04-rail .pf-icon {
+  width: 0.95em;
+  height: 0.95em;
+  opacity: 0.8;
+}
+.pf04-top {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.pf04-stage { margin-top: clamp(2rem, 7cqi, 5.75rem); }
+.pf04-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.pf04-sig {
+  display: block;
+  margin-top: clamp(0.45rem, 1.3cqi, 0.95rem);
+  font-size: clamp(1.55rem, 11cqi, 8.8rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.048em;
+  word-spacing: 0.035em;
+  color: var(--ink);
+  text-wrap: balance;
+  transition: color 180ms ease;
+}
+.pf04-sig:hover,
+.pf04-sig:focus-visible { color: var(--accent); }
+
+@container (min-width: 660px) {
+  .pf04-rail {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+  }
+
+  .pf04-util {
+    justify-content: flex-end;
+    gap: 0.5rem 1.5rem;
+  }
+
+  .pf04-top {
+    padding-left: 1rem;
+    border-left: 1px solid var(--line);
+  }
+}
+
+/* 05 — Photographer's Colophon */
+
+.pf05 { border-top: 1px solid var(--line); }
+.pf05-in {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: clamp(2.25rem, 7cqi, 5.25rem) clamp(1.125rem, 5cqi, 3rem) clamp(2rem, 5.5cqi, 4.25rem);
+}
+.pf05-name {
+  font-size: clamp(1.0625rem, 2cqi, 1.35rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.pf05-social {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 0.6rem;
+  margin-top: clamp(1.2rem, 2.8cqi, 1.85rem);
+}
+.pf05-social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.54rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  color: var(--ink);
+  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+}
+.pf05-social .pf-icon {
+  width: 1em;
+  height: 1em;
+  color: var(--muted);
+  transition: color 160ms ease;
+}
+.pf05-social a:hover,
+.pf05-social a:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  background-color: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+.pf05-social a:hover .pf-icon,
+.pf05-social a:focus-visible .pf-icon { color: var(--accent); }
+.pf05-nav {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem 1.35rem;
+  margin-top: clamp(1.5rem, 3.4cqi, 2.25rem);
+  padding-top: clamp(1.35rem, 3cqi, 2rem);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  color: var(--muted);
+}
+.pf05-nav::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2.25rem;
+  height: 1px;
+  background: var(--line);
+  transform: translateX(-50%);
+}
+.pf05-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2rem;
+  transition: color 160ms ease;
+}
+.pf05-nav .pf-icon {
+  width: 0.95em;
+  height: 0.95em;
+}
+.pf05-nav a:hover,
+.pf05-nav a:focus-visible { color: var(--ink); }
+.pf05-nav a:hover .pf-icon,
+.pf05-nav a:focus-visible .pf-icon { color: var(--accent); }
+.pf05-colophon {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-top: clamp(1rem, 2.2cqi, 1.5rem);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.pf05-sep { opacity: 0.5; }
+
+@container (min-width: 560px) {
+  .pf05-social {
+    gap: 0.65rem 0.75rem;
+  }
+
+  .pf05-social a {
+    padding: 0.46rem 1rem;
+  }
+
+  .pf05-nav {
+    gap: 0.5rem 1.75rem;
+  }
+}
+
+/* 06 — Bold 'Next' Discovery */
+
+.pf06 { border-top: 1px solid var(--line); }
+.pf06-next {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(1rem, 3cqi, 2.5rem);
+  padding: clamp(1.75rem, 5.2cqi, 4.5rem) clamp(1rem, 4cqi, 3.5rem);
+  transition: background-color 200ms ease;
+}
+.pf06-next:hover,
+.pf06-next:focus-visible { background-color: color-mix(in srgb, var(--ink) 3.5%, transparent); }
+.pf06-next:focus-visible { outline-offset: -3px; }
+.pf06-heading {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.45rem, 1.2cqi, 0.85rem);
+  min-width: 0;
+}
+.pf06-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--mono);
+  font-size: clamp(0.7rem, 1.1cqi, 0.8125rem);
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.pf06-eyebrow::before {
+  content: "";
+  width: 1.1rem;
+  height: 1.5px;
+  background: var(--accent);
+}
+.pf06-title {
+  font-size: clamp(1.5rem, 8.25cqi, 5.5rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  transition: color 180ms ease;
+}
+.pf06-next:hover .pf06-title,
+.pf06-next:focus-visible .pf06-title { color: var(--accent); }
+.pf06-arrow {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: clamp(3rem, 7.4cqi, 5.5rem);
+  height: clamp(3rem, 7.4cqi, 5.5rem);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  transition: transform 260ms cubic-bezier(0.22, 1.4, 0.36, 1), box-shadow 200ms ease;
+}
+.pf06-arrow .pf-icon {
+  width: 44%;
+  height: 44%;
+  transition: transform 260ms cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+.pf06-next:hover .pf06-arrow,
+.pf06-next:focus-visible .pf06-arrow {
+  transform: translate(3px, -3px) scale(1.06);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+.pf06-next:hover .pf06-arrow .pf-icon,
+.pf06-next:focus-visible .pf06-arrow .pf-icon { transform: translate(2px, -2px); }
+.pf06-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: clamp(0.95rem, 2.2cqi, 1.4rem) clamp(1rem, 4cqi, 3.5rem);
+  border-top: 1px solid var(--line);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+}
+.pf06-id {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.9rem;
+}
+.pf06-name { font-weight: 500; }
+.pf06-meta {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.pf06-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+}
+.pf06-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.1rem;
+}
+.pf06-bar a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  min-height: 2rem;
+  color: var(--muted);
+  transition: color 160ms ease;
+}
+.pf06-bar .pf06-name,
+.pf06-bar .pf06-dir { color: var(--ink); }
+.pf06-bar a:hover,
+.pf06-bar a:focus-visible { color: var(--accent); }
+.pf06-bar .pf-icon {
+  width: 0.95em;
+  height: 0.95em;
+}
+.pf06-top {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+@container (min-width: 760px) {
+  .pf06-bar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+  }
+
+  .pf06-controls {
+    justify-content: flex-end;
+    gap: 0.5rem 1.5rem;
+  }
+
+  .pf06-top {
+    padding-left: 1rem;
+    border-left: 1px solid var(--line);
+  }
+}
+
+/* Keep the navigation on one line when only icons will fit. */
+@container (max-width: 659px) {
+  .pf04-nav, .pf06-id { justify-content: space-between; }
+}
+@container (max-width: 480px) {
+  .pf06-nav { flex: 1; gap: 0.15rem; }
+  .pf06-nav .pf06-dir { margin-right: auto; }
+  .pf06-controls { gap: 0.4rem; }
+  .pf06-nav .pf06-profile, .pf06-top { justify-content: center; width: 2.5rem; min-height: 2.5rem; }
+  .pf06-nav .pf06-profile span, .pf06-top span { display: none; }
+  .pf06-nav .pf06-profile .pf-icon, .pf06-top .pf-icon { font-size: 1.15rem; }
+}
+@container (min-width: 481px) {
+  .pf06-nav .pf06-profile .pf-icon { display: none; }
+}
+@container (max-width: 395px) {
+  .pf04-social .pf-icon, .pf05-social a span { display: none; }
+  .pf04-util, .pf04-social { column-gap: 0.9rem; }
+  .pf05-social a { padding: 0; width: 2.75rem; height: 2.75rem; justify-content: center; }
+  .pf05-social .pf-icon { font-size: 1.15rem; }
+  .pf06-id { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf06-next:is(:hover, :focus-visible) .pf06-arrow,
+  .pf06-next:is(:hover, :focus-visible) .pf06-arrow .pf-icon { transform: none; }
+}

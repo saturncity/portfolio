@@ -1,0 +1,14 @@
+[package]
+name = "portfolio"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+minijinja = { version = "3.1", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+sha2 = { version = "0.11", default-features = false }
+tiny_http = "0.12"
+toml = "1"

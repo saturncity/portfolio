@@ -1,0 +1,62 @@
+/* Comparison controls are separate from the six components. */
+:root {
+  font-size: 16px;
+  color-scheme: light dark;
+  --ui-ink: var(--foreground, light-dark(#242421, #efefee));
+  --ui-muted: var(--muted-foreground, light-dark(#666965, #b1b3ae));
+  --ui-line: var(--border, light-dark(#dcddd8, #41433f));
+  --ui-surface: var(--background, light-dark(white, #151615));
+}
+body { margin: 0; }
+.gallery {
+  max-width: 1240px;
+  margin-inline: auto;
+  color: var(--ui-ink);
+  font: 14px/1.4 Geist, Arial, sans-serif;
+}
+.tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding-block: 8px 13px;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--ui-surface);
+  border-bottom: 1px solid var(--ui-line);
+}
+.tools label, .tools button { display: flex; align-items: center; gap: 8px; }
+.tools label { font-size: 13px; font-weight: 500; }
+.tools button, .tools select {
+  min-height: 36px;
+  padding: 0 9px;
+  color: var(--ui-ink);
+  font: 500 13px Geist, Arial, sans-serif;
+  cursor: pointer;
+  border-radius: var(--radius, 7px);
+  border: 1px solid var(--ui-line);
+  background: var(--card, var(--ui-surface));
+}
+.tools select { width: 151px; }
+#palette { width: 178px; }
+.tools button { margin-left: auto; }
+.tools button svg { fill: none; stroke: currentColor; stroke-width: 1.7; width: 17px; height: 17px; }
+.tools :is(button,select):hover { border-color: var(--ui-muted); }
+.tools button[aria-pressed="true"] { background: var(--ui-ink); color: var(--ui-surface); }
+.examples { margin: 0 auto; }
+.narrow { max-width: 375px; }
+.examples section { padding-top: 24px; }
+.caption, .caption h2 { display: flex; align-items: baseline; gap: 10px; }
+.caption { justify-content: space-between; flex-wrap: wrap; margin-bottom: 10px; }
+.caption h2 { margin: 0; font: 600 16px/1.3 Geist, Arial, sans-serif; letter-spacing: -0.03em; }
+.caption span { color: var(--ui-muted); font: 400 12px/1.2 "Geist Mono", monospace; letter-spacing: -0.025em; }
+.examples .pf { border-radius: var(--radius, 9px); overflow: clip; }
+@media (max-width: 660px) {
+  .tools { gap: 6px; }
+  .tools label span, .tools button span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .tools label { flex: 1; min-width: 0; }
+  .tools label:nth-child(2) { flex: 1.25; }
+  .tools select, #palette { width: 100%; min-width: 0; padding: 0 4px; }
+  .tools button { padding-inline: 7px; }
+}

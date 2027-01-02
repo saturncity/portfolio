@@ -7,227 +7,208 @@
 ╚═╝       ╚═════╝  ╚═╝  ╚═╝    ╚═╝    ╚═╝       ╚═════╝  ╚══════╝ ╚═╝  ╚═════╝
 ```
 
-My personal sites, built as one deployable app per subdomain instead of one site with paths.
+These are my personal sites across `lenzj.me`, `lenzj.dev` and `lenzj.art`.
+One Rust program builds nine independent static sites. The directory lives on
+`lenzj.me`. Seven other sites use a shared placeholder. The new photography
+site is a local preview while the original `lenzj.art` stays on Adobe Portfolio.
 
-> [!WARNING]
-> This is early. All nine sites are live, but only `lenzj.me` has real content.
-> The other eight are scaffolds that render a heading and a status line.
+![The lenzj.me directory](docs/assets/directory.png)
 
-<div align="center">
+## Run locally
 
-![Astro](https://img.shields.io/badge/Astro-BC52EE?style=for-the-badge&logo=astro&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
-![Bun](https://img.shields.io/badge/Bun-FBF0DF?style=for-the-badge&logo=bun&logoColor=black)
-![Turborepo](https://img.shields.io/badge/Turborepo-EF4444?style=for-the-badge&logo=turborepo&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![Last commit](https://img.shields.io/github/last-commit/saturncity/portfolio?style=for-the-badge)
-
-</div>
-
-## About
-
-I'm splitting my personal sites across three domains and nine hosts. Rather than
-one site serving `/scuba` and `/theatre`, each one is its own Astro app with its
-own build, its own sitemap and its own hostname. They share a single file that
-lists every host and every dev port.
-
-That file is the whole trick. `packages/site/sites.js` holds the table, and both
-the dev server ports and the production URLs are read from it, so a port can't
-drift out of sync with the hostname it belongs to.
-
-- Nine independently deployable sites across `lenzj.me`, `lenzj.dev` and `lenzj.art`
-- Hosts and ports written down once, in `packages/site/sites.js`
-- `urlFor()` returns a `localhost` port in dev and an `https://` subdomain in production, so cross-site links work in both without an edit
-- Each site generates a sitemap scoped to its own origin, because nine origins can't share one
-- `lenzj.art` is photography, at the domain root rather than on a subdomain, because that's the practice the name is for
-- Static output, no server to run
-
-## Tech stack
-
-| Layer                       | Technology                                    | Why it's here                                                                                                            |
-| --------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Package manager and runtime | Bun 1.4                                       | Installs the workspace and runs the scripts. Its isolated installs give each app only what it declares.                  |
-| Task runner                 | Turborepo 2.10                                | Builds nine apps in one command and caches the ones that didn't change.                                                  |
-| Framework                   | Astro 7                                       | Static HTML per site with no client JavaScript shipped by default.                                                       |
-| Styling                     | Tailwind CSS 4                                | Loaded through `@tailwindcss/vite`. The old `@astrojs/tailwind` integration is deprecated and its peers stop at Astro 5. |
-| Sitemaps                    | `@astrojs/sitemap` 3.7                        | One sitemap per site, built from the `site` URL that `defineSite()` sets.                                                |
-| Language                    | JavaScript, ESM                               | No TypeScript here. The config files are `.mjs`, everything else is `.js` or `.astro`.                                   |
-| Linting                     | ESLint 9 with `eslint-plugin-astro` 1.7       | Version 1 is the last line that doesn't require the typescript-eslint packages as peers.                                 |
-| Formatting                  | Prettier 3.9 with `prettier-plugin-astro` 1.0 | Without the plugin, Prettier skips `.astro` files.                                                                       |
-| Bundler                     | Vite, via Astro                               | Where the Tailwind plugin attaches.                                                                                      |
-| Deploys                     | Wrangler 4 on GitHub Actions                  | Builds once, ships every site from the same commit.                                                                      |
-
-## Screenshots
-
-![The lenzj.me directory page](docs/assets/directory.png)
-
-The root site at `lenzj.me`. Every hostname in those three columns comes from
-the registry, and this is a production build, which is why they read as
-`scuba.lenzj.me` rather than `localhost:3002`. Run `bun run dev` and the same
-markup renders the localhost ports instead.
-
-![A scaffolded site](docs/assets/site-scaffold.png)
-
-What the other eight look like today. The title and the description come from
-the registry row, and the link at the top right resolves to whichever cluster
-root the site belongs to.
-
-## Getting started
-
-### Prerequisites
-
-- **Bun 1.2 or later.** I'm on 1.4.2.
-- **Node 22.12 or later.** Bun runs the scripts, but Astro's CLI starts with `#!/usr/bin/env node`, so Node executes the actual build, and Astro 7 refuses anything below 22.12.0. There's a `.node-version` file, so most CI picks this up on its own.
-
-### Installation
+Install [stable Rust with Cargo](https://rustup.rs/) and run these commands
+from the repository root.
 
 ```sh
-git clone https://github.com/saturncity/portfolio.git
-cd portfolio
-bun install
+cargo run --locked -- dev
 ```
 
-### Running
+Open <http://localhost:3001>. The directory links to the other eight local
+servers on ports 3002 through 3009. Refresh after editing a template or CSS.
+Restart the command after changing Rust code or the site registry.
+
+To start only one site, pass its key. Links to other local sites still use
+their usual ports, so those sites need to be running to follow the links.
 
 ```sh
-bun run dev
+cargo run --locked -- dev scuba
 ```
 
-That starts all nine dev servers at once. The root site comes up on
-<http://localhost:3001>, and the ports run through to 3009 in the order listed
-in the registry. To work on one site on its own:
+## Shared footer
+
+Every page that extends [base.html](apps/templates/base.html) gets the
+[File paths footer](apps/templates/footers/footer.html) automatically.
+Rust renders it once per site and marks the current destination. The file
+names are labels. Links open the local ports in development and the public
+domains in a build. The layout, SVG icons, fonts and
+[social profiles](apps/templates/footers/profiles.html) are shared.
+
+To change a site's colours, edit its `[sites.footer]` table in
+[apps/sites.toml](apps/sites.toml). Use `#RGB` or `#RRGGBB` for the background
+(`paper`), text (`ink`), secondary text (`muted`), dividers (`line`) and
+highlights (`accent`). The comparison designs also use `on_accent` for text
+on a solid accent background.
+
+The footer is part of the static HTML and the site's existing stylesheet.
+It needs no JavaScript or extra HTML request. Geist and Geist Mono are
+served locally as fingerprinted WOFF2 files under the
+[SIL Open Font License](apps/footers/fonts/OFL.txt).
+
+## Compare footer designs
+
+Run `cargo run --locked -- footers` and open `target/footers/index.html`.
+The preview opens on [02 · Directory](apps/templates/footers/02.html).
+Its two columns share a bottom row with GitHub, LinkedIn and X.com.
+X links to the platform homepage. Choose a different layout, apply any
+of the nine site palettes, or use the phone button to check the design
+at 375 pixels. The file works offline.
+
+Open `target/footers/desktop.html` to compare three variations on 02.
+**File paths** gives each site a filename that reflects its discipline,
+such as `photography.dng` and `software.rs`. **Terminal** updates
+the `cd` path when you hover or tab through destinations on wider screens.
+**Git graph** places each link on a branch that splits and rejoins.
+The paths are labels. Each link opens its actual portfolio domain.
+
+The first menu also includes the earlier Original, Directory and Branches
+versions. Choose a site in the second menu to compare all three new
+designs with the same palette and current destination.
+
+Choose **Fit** to see the 1920 × 1080 frame with three gallery photos,
+**Actual size** to inspect it at 1:1, or **Footer only** to see the
+responsive layout. The comparison opens in Footer only.
+
+The comparisons use the same palettes, fonts and icons as the sites.
+Only File paths ships with the portfolio. The other designs and the
+comparison controls stay in the preview.
+
+## Photography preview
+
+Run `cargo run --locked -- dev photography` and open <http://localhost:3009>.
+The private preview has a filmstrip, a thumbnail index, an information page
+and a full-size view. The photographs are local copies of a selection from
+[the original portfolio](https://lenzj.art/).
+
+![The photography preview](docs/assets/photography.png)
+
+[The selection](apps/photography/selection.toml) defines the order, captions
+and alt text. Each ID needs a thumbnail named `<id>.jpg` and a full-size image
+named `<id>-large.jpg` under `apps/photography/photos/`. The first photograph
+opens the gallery. After a build, you can open `dist/photography/index.html`
+directly from disk. Keep `deploy = false` while the current site is live.
+
+## Build
 
 ```sh
-bun run dev --filter=@lenzj/scuba
+cargo run --locked -- build
 ```
 
-### Building
+Each site gets its own directory under `dist/<key>/`. To rebuild just one,
+run `cargo run --locked -- build scuba`. The generator replaces the selected
+output directories on each build. Keep source files under `apps/`.
+
+Each output contains HTML, a fingerprinted stylesheet and fonts, the font
+licence, a crawler policy and a sitemap for that host. Production links use
+HTTPS. The pages run without JavaScript or a server-side Rust process.
+
+## Editing a site
+
+[apps/sites.toml](apps/sites.toml) holds the sites in display order. Each key
+identifies a build directory and its Caddy route. Sites with no `parent`
+are cluster roots. A child's `parent` points to the key of its root.
+
+[apps/templates/base.html](apps/templates/base.html) provides the shared
+layout and the fallback page. [apps/site.css](apps/site.css) styles the
+directory and placeholders. The [photography stylesheet](apps/photography/site.css)
+styles the gallery. Both receive the shared footer styles at build time.
+
+![The default page for scuba.lenzj.me](docs/assets/site-scaffold.png)
+
+To replace a placeholder, set `template = "scuba.html"` in the corresponding
+entry and create `apps/templates/scuba.html` using MiniJinja.
+
+```html
+{% extends "base.html" %}
+{% block content %}
+      <p>{{ site.blurb }}</p>
+      <p>My dive log goes here.</p>
+{% endblock %}
+```
+
+The template receives the current `site`, the full list of `sites` and the
+parent `home` for a child site. Use `{{ url(home) }}` for a link that switches
+between local and production addresses.
+[The directory template](apps/templates/directory.html) shows how that works.
+
+## Checks
 
 ```sh
-bun run build
+cargo fmt --all --check
+cargo clippy --locked --all-targets -- -D warnings
+cargo test --locked
 ```
 
-Each site writes to its own `apps/<name>/dist`. There are no environment
-variables to set.
+## Hosting on Amygdala
 
-### Checks
+[GitHub Actions](.github/workflows/check.yml) runs checks on pull requests
+and pushes to `main`. Deployment is explicit. From a trusted checkout with
+SSH and rsync access to Amygdala, run
 
 ```sh
-bun run lint
-bun run format:check
+cargo run --locked -- deploy-targets
+./deploy/publish amygdala
 ```
 
-There's no test suite. For nine static pages I didn't think one earned its keep.
+The publish script runs the Rust checks, generates a clean release at
+`target/hosting/` and transfers it over SSH. Only entries with `deploy = true`
+enter the package. It never uploads `dist/`, the repository or tunnel credentials.
+On Amygdala, Docker Compose starts the release under `~/portfolio/releases/`
+and the script checks each site's HTML, CSS, fonts, robots.txt and sitemaps before
+updating `~/portfolio/current`.
 
-## Project structure
+- **Web** uses [Caddy](deploy/Caddyfile) to route the original Host header to
+  the right site. It sets security and asset cache headers and returns 404 for
+  unknown hosts. It only joins the internal Docker network.
+- **Tunnel** uses a dedicated cloudflared container with outbound access.
+  Neither container publishes host ports. The origin URL is `http://web:8080`.
+  [Compose](deploy/compose.yaml) starts the connector once the web service
+  passes its health check. Docker restarts both services after a reboot.
 
-```
-.
-├── apps/                   one Astro app per host, nine of them
-│   ├── me/                 lenzj.me, the directory page, the only real content
-│   ├── scuba/              scuba.lenzj.me
-│   ├── safety/             safety.lenzj.me
-│   ├── theatre/            theatre.lenzj.me
-│   ├── dev/                lenzj.dev
-│   ├── software/           software.lenzj.dev
-│   ├── robotics/           robotics.lenzj.dev
-│   ├── engineering/        engineering.lenzj.dev
-│   └── photography/        lenzj.art, the root of the domain, not a subdomain
-├── packages/
-│   └── site/               shared across every app
-│       ├── sites.js        the registry: hosts, ports, clusters, titles
-│       ├── config.js       defineSite(), builds each app's Astro config,
-│       │                   and emits _headers and robots.txt into dist
-│       ├── Scaffold.astro  the HTML shell every site renders through
-│       └── global.css      one line, imports Tailwind
-├── docs/assets/            README screenshots
-├── eslint.config.js
-└── turbo.json
-```
+### First installation
 
-Each app holds three files: a `package.json`, an `astro.config.mjs` that's a
-one-line call to `defineSite()`, and a page that's a one-line call to
-`<Scaffold>`. A site with real content fills the scaffold's slot, or stops
-importing it altogether.
+The deployment account needs Docker Engine, Compose and rsync. Amygdala
+uses the rootless Docker context with user lingering enabled. Check it with
+`ssh amygdala 'docker info && docker compose version'`.
 
-## Known issues
+The connector reads a Docker secret from
+`~/.config/lenzj-portfolio/tunnel.token` on the server. The parent directory
+must be private to the account (mode 0700). The file is read-only, with read
+access for the unprivileged container user. Never commit the token. Without
+it, the script starts just the web service. For replacements, see
+[Cloudflare's tunnel token instructions](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/remote-tunnel-permissions/).
 
-**Eight of nine sites are empty.** They render a title, a one-line description
-and the word `SCAFFOLD`. I'll fill them in one at a time.
+The Rust package command generates both `routes.caddy` and `tunnel.yml`.
+When adding a domain, also update the remotely managed tunnel's public
+hostname rules to match `tunnel.yml` and point its proxied DNS record at the
+tunnel. Publishing a release never changes DNS. Leave the HTTP Host header
+override empty. The photography hostname is excluded from both routing tables.
 
-**Nothing is live yet.** The pipeline exists, but the Cloudflare projects, the
-secrets and the domain bindings are still to do. See Deploying below.
-
-## Deploying
-
-Every push to `main` runs `.github/workflows/deploy.yml`. One job installs, lints,
-format-checks and builds the whole workspace, then ships each site to its own
-Cloudflare Pages project with Wrangler.
-
-It's one job rather than a matrix on purpose. The checks gate the deploy, so a
-broken build ships nothing instead of shipping four sites and failing on the rest.
-
-`scripts/deploy-targets.mjs` reads the registry and prints what to ship, so the
-workflow holds no list of its own. A site with `deploy: false` never reaches CI,
-which is how `lenzj.art` keeps serving the Adobe Portfolio site that's already
-there.
-
-### One-time setup
-
-This is done. The Pages projects exist, both secrets are set and the custom
-domains are attached. If you ever need to recreate them:
+### Operations
 
 ```sh
-bunx wrangler login
-node scripts/deploy-targets.mjs | while read -r key project host; do
-  bunx wrangler pages project create "$project" --production-branch main --force
-  # then attach $host to the project under its Custom domains
-done
+ssh amygdala 'cd ~/portfolio/current && docker compose ps'
+ssh amygdala 'cd ~/portfolio/current && docker compose exec -T web sh < check-origin'
+ssh amygdala 'cd ~/portfolio/current && docker compose exec -T tunnel cloudflared tunnel --metrics 127.0.0.1:2000 ready'
 ```
 
-`--force` is load-bearing. Without it, wrangler delegates project creation to the
-newer Workers-based Pages, which tries to reconfigure the app by running
-`astro add cloudflare` through npm. npm doesn't understand bun's `workspace:*`
-protocol, so it dies on `@lenzj/site` and creates nothing. `--force` creates the
-project directly and is only needed this once. `wrangler pages deploy`, which is
-what CI runs, needs no flag.
+To roll back, select a previously verified directory under
+`~/portfolio/releases/` on Amygdala, then run these commands from it.
 
-The two repository secrets live under Settings, Secrets and variables, Actions:
-
-| Secret                  | Where it comes from                                                                       |
-| ----------------------- | ----------------------------------------------------------------------------------------- |
-| `CLOUDFLARE_API_TOKEN`  | Cloudflare dashboard, My Profile, API Tokens. Needs the Cloudflare Pages edit permission. |
-| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare dashboard sidebar, or `bunx wrangler whoami`.                                  |
-
-All four domains use Cloudflare nameservers, so binding one is a dropdown in
-the Pages dashboard rather than a DNS edit.
-
-`lenzj.com` redirects to `lenzj.me` through a Cloudflare Redirect Rule on the
-`lenzj.com` zone. Nothing in this repo configures it and it isn't set up yet.
-
-## Security
-
-The sites are static HTML with one stylesheet: no JavaScript, no inline styles,
-no images. That lets `_headers` default the content security policy to `'none'`
-and open only `style-src 'self'`, rather than the permissive policy a scripted
-site would need. HSTS, `nosniff`, `frame-ancestors 'none'` and a closed
-`Permissions-Policy` ship alongside it.
-
-`robots.txt` welcomes people and search engines and blocks 24 named crawlers
-that collect for model training. Both files are written into each site's `dist`
-by `defineSite()` at build time, so the sitemap URL can't drift from the host
-and neither file has to be kept in sync by hand.
-
-CI runs with `permissions: contents: read` and nothing else, and every action is
-pinned to a commit SHA rather than a moving tag, so a compromised upstream tag
-can't change what runs. Dependabot moves those pins monthly. Pull requests run
-the same checks but never deploy, so a bump proves itself green before it
-reaches `main`.
-
-JavaScript dependencies are updated by hand with `bun update`, because
-Dependabot edits `package.json` without writing `bun.lock` and every such PR
-failed `bun install --frozen-lockfile`. Keeping the lockfile frozen is worth
-more than the automation.
+```sh
+docker compose up -d --wait
+docker compose exec -T web sh < check-origin
+ln -sfnT "$PWD" "$HOME/portfolio/current"
+```
 
 ## Contributing
 

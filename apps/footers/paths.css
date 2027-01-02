@@ -1,0 +1,75 @@
+/* Shared tree headings and file paths. */
+.pf-tree .pf02 h2 {
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  margin: 0;
+  padding: 0 0 0.75rem;
+  border: 0;
+  text-transform: none;
+  font: 500 clamp(0.875rem, 1.3cqi, 1.125rem)/1.4 var(--mono);
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+.pf-tree .pf02 h2 b { font-weight: 550; color: var(--ink); }
+.pf-tree .pf02 h2 .pf-icon { width: 1.375rem; height: 1.375rem; color: var(--accent); }
+.pf-tree .pf02-directory a { position: relative; }
+.pf-tree .pf02-directory a:is(:hover, :focus-visible) small { color: var(--accent); }
+
+/* 01 — A folder with a file type per discipline. The highlight extends outwards so
+   selecting a file never moves the host or the All sites link beneath it. */
+.paths .pf02 h2 .pf-icon { fill: color-mix(in srgb, var(--accent) 14%, var(--paper)); }
+.paths .pf02-directory {
+  --guide: color-mix(in srgb, var(--muted) 36%, var(--paper));
+  --indent: 2rem;
+}
+.paths .pf02-directory a {
+  padding-left: var(--indent);
+  font: 500 clamp(0.8125rem, 1.6cqi, 1.1875rem)/1.35 var(--mono);
+  letter-spacing: -0.04em;
+}
+.paths .pf02-directory li { position: relative; }
+.paths .pf02-directory li::before,
+.paths .pf02-directory li::after {
+  content: "";
+  position: absolute;
+  left: 0.625rem;
+  background: var(--guide);
+  pointer-events: none;
+}
+.paths .pf02-directory li::before { top: 0; bottom: 0; width: 1px; }
+.paths .pf02-directory li:first-child::before { top: -0.625rem; }
+.paths .pf02-directory li:last-child::before { bottom: 50%; }
+.paths .pf02-directory li::after { top: 50%; width: calc(var(--indent) - 1.125rem); height: 1px; }
+.paths .filename { display: inline-flex; align-items: center; gap: 0.5em; }
+.paths .filename .pf-icon { color: var(--muted); width: 1em; height: 1em; }
+.paths .filename i { display: inline-block; color: var(--muted); font-style: normal; font-weight: 400; }
+.paths .pf02-directory a:is([aria-current], :hover, :focus-visible)::before {
+  content: "";
+  position: absolute;
+  inset: 0.125rem -0.5rem 0.125rem calc(var(--indent) - 0.375rem);
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+  border-radius: 0.25rem;
+}
+.paths .pf02-directory a:is([aria-current], :hover, :focus-visible) .pf-icon { color: var(--accent); }
+.paths .pf02-directory a[aria-current]::before { border-left: 2px solid var(--accent); }
+.paths .pf02-directory a[aria-current] .filename { font-weight: 650; }
+
+@container (width < 62rem) {
+  .paths .pf02-directory { --indent: 1.625rem; }
+}
+@container (width < 52rem) {
+  .paths .filename .pf-icon { display: none; }
+}
+@container (width < 32rem) {
+  .pf-tree .pf02-directory { gap: 0.5rem; }
+  .pf-tree .pf02 h2 { gap: 0.25rem; font-size: 0.8125rem; }
+  .pf-tree .pf02 h2 .pf-icon { width: 1.125rem; height: 1.125rem; }
+  .paths .pf02-directory { --indent: 1.125rem; }
+  .paths .pf02-directory li::before, .paths .pf02-directory li::after { left: 0.5rem; }
+  .paths .pf02-directory li::after { width: 0.35rem; }
+  .paths .pf02-directory a { font-size: clamp(0.75rem, 3.6cqi, 0.9375rem); }
+}
+@container (width < 22rem) {
+  .paths .pf02 h2 { font-size: 0.75rem; }
+}

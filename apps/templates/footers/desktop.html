@@ -1,0 +1,147 @@
+<div class="desktop-review">
+  <div class="review-tools" role="group" aria-label="Compare directory footers">
+    <select id="version" aria-label="Footer design">
+      <option value="all">All three</option>
+      {% for key, label, palette in iterations %}
+      <option value="{{ key }}">{{ label }}</option>
+      {% endfor %}
+      <optgroup label="Earlier versions">
+        {% for key, label, palette in earlier %}
+        <option value="{{ key }}">{{ label }}</option>
+        {% endfor %}
+      </optgroup>
+    </select>
+    <select id="site" aria-label="Site palette and current location">
+      <option value="">Mixed sites</option>
+      {% for item in links %}
+      <option value="{{ item.key }}">{{ item.host }}</option>
+      {% endfor %}
+    </select>
+    <select id="view" aria-label="Preview scale">
+      <option value="detail">Footer only</option>
+      <option value="fit">Fit · 1920 × 1080</option>
+      <option value="pixels">Actual size · 1:1</option>
+    </select>
+  </div>
+  <template id="context">
+    <div class="work">
+      <div class="work-heading">
+        <h2>Selected photographs</h2>
+        <a href="{{ art_url }}">View portfolio <svg class="pf-icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+      </div>
+      <div class="photos">
+        {% for photo, data in photos %}
+        <figure>
+          <img src="data:image/jpeg;base64,{{ data|safe }}" alt="{{ photo.alt }}">
+          <figcaption>{{ photo.title }} <span>{{ photo.category }}</span></figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+    </div>
+  </template>
+  {% for key, label, palette in iterations + earlier %}
+  <section class="version {{ key }}{% if key != 'original' %} pf-layout{% endif %}{% if loop.index <= iterations|length %} pf-tree{% endif %}" data-version="{{ key }}" data-default="{{ palette }}" aria-label="{{ label }}"{% if loop.index > iterations|length %} hidden{% endif %}>
+    <div class="review-label">
+      <h2>{{ label }}</h2>
+      <span data-host></span>
+    </div>
+    <div class="viewport" data-view="detail">
+      <div class="screen" data-site="{{ palette }}">
+        {% set variant = key %}
+        {% include "02.html" %}
+      </div>
+    </div>
+  </section>
+  {% endfor %}
+</div>
+<script>
+  const review = document.querySelector('.desktop-review');
+  const examples = Array.from(review.querySelectorAll('[data-version]'));
+  const current = examples.filter(example => !example.hidden);
+  const version = document.getElementById('version');
+  const site = document.getElementById('site');
+  const view = document.getElementById('view');
+  const params = new URLSearchParams(location.search);
+  const capture = params.has('capture');
+
+  const commands = review.querySelectorAll('.shell .pf02-directory > div');
+  function showPath(group, link) {
+    const entry = link || group.querySelector('a:focus-visible') || group.querySelector('a[aria-current]');
+    group.querySelector('[data-tail]').textContent = entry?.querySelector('.folder').textContent || '';
+  }
+  for (const group of commands) {
+    for (const link of group.querySelectorAll('a')) {
+      link.addEventListener('pointerenter', () => showPath(group, link));
+      link.addEventListener('pointerleave', () => showPath(group));
+      link.addEventListener('focus', () => showPath(group, link));
+      link.addEventListener('blur', () => showPath(group));
+    }
+  }
+
+  function recolour() {
+    for (const example of examples) {
+      const key = site.value || example.dataset.default;
+      const host = Array.from(site.options).find(option => option.value === key).text;
+      example.querySelector('.screen').dataset.site = key;
+      example.querySelector('[data-host]').textContent = host;
+      if (version.value === example.dataset.version) site.options[0].text = host + ' (default)';
+      for (const link of example.querySelectorAll('[data-key]')) {
+        if (link.dataset.key === key) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      }
+    }
+    if (version.value === 'all') site.options[0].text = 'Mixed sites';
+    for (const group of commands) showPath(group);
+  }
+
+  function resize() {
+    const mode = capture ? 'capture' : view.value;
+    for (const example of examples) {
+      if (example.hidden) continue;
+      const viewport = example.querySelector('.viewport');
+      const screen = example.querySelector('.screen');
+      viewport.dataset.view = mode;
+      if (mode !== 'detail' && !screen.querySelector('.work')) {
+        screen.prepend(document.getElementById('context').content.cloneNode(true));
+      }
+      const fit = viewport.clientWidth / 1920;
+      screen.style.transform = mode === 'fit' ? 'scale(' + fit + ')' : 'none';
+      viewport.style.height = mode === 'fit' ? (fit * 1080) + 'px' : 'auto';
+      if (mode === 'pixels') {
+        viewport.style.height = Math.max(540, fit * 1080) + 'px';
+        viewport.scrollLeft = Math.min(220, (1920 - viewport.clientWidth) / 2);
+        viewport.scrollTop = viewport.scrollHeight;
+      } else viewport.scrollTo(0, 0);
+    }
+  }
+
+  function choose() {
+    for (const example of examples) {
+      example.hidden = version.value === 'all' ? !current.includes(example) : example.dataset.version !== version.value;
+      example.querySelector('.review-label').hidden = version.value !== 'all';
+    }
+    recolour();
+    resize();
+  }
+
+  for (const example of examples) {
+    example.querySelector('.pf02-top').addEventListener('click', () => {
+      example.querySelector('.viewport').scrollTop = 0;
+    });
+  }
+  if (capture) review.querySelector('.review-tools').hidden = true;
+  if (examples.some(example => example.dataset.version === params.get('version'))) version.value = params.get('version');
+  else if (capture) version.value = current[0].dataset.version;
+  if (Array.from(site.options).some(option => option.value === params.get('site'))) site.value = params.get('site');
+  if (review.clientWidth >= 1024 && version.value !== 'all') view.value = 'fit';
+  version.addEventListener('change', choose);
+  site.addEventListener('change', recolour);
+  view.addEventListener('change', resize);
+  let previousWidth = 0;
+  new ResizeObserver(() => {
+    if (review.clientWidth === previousWidth) return;
+    previousWidth = review.clientWidth;
+    resize();
+  }).observe(review);
+  choose();
+</script>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio footers · {{ person }}</title>
+  <style>
+    /* {{ license|safe }} */
+    {{ styles|safe }}
+  </style>
+</head>
+<body id="top">
+  {% include "icons.html" %}
+  {% from "profiles.html" import profiles, profile_link, github, linkedin, x %}
+  {% if desktop %}
+  {% include "desktop.html" %}
+  {% else %}
+  <main class="gallery">
+    <form class="tools" aria-label="Compare portfolio footers">
+      <label>
+        <span>Layout</span>
+        <select id="layout">
+          <option value="">All six</option>
+          {% for number, label, key in designs %}
+          <option value="{{ number }}"{% if number == "02" %} selected{% endif %}>{{ number }} · {{ label }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>
+        <span>Palette</span>
+        <select id="palette">
+          <option value="">Mixed sites</option>
+          {% for item in links %}
+          <option value="{{ item.key }}" data-url="{{ item.url }}" data-title="{{ item.title }}" data-next-index="{{ item.next }}">{{ item.host }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <button type="button" aria-pressed="false" id="phone" title="Limit the preview to 375 pixels" aria-label="Phone width">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="2" width="13" height="20" rx="2.5"/><path d="M11 19h2"/></svg>
+        <span>Phone</span>
+      </button>
+    </form>
+    <div class="examples">
+      {% for number, label, key in designs %}
+      {% for site in links %}
+      {% if site.key == key %}
+      {% set next = links[site.next] %}
+      {% set next_title = next.title %}
+      {% set next_url = next.url %}
+      <section data-design="{{ number }}" data-initial="{{ key }}" data-site="{{ key }}" aria-labelledby="title-{{ number }}">
+        <div class="caption">
+          <h2 id="title-{{ number }}"><span>{{ number }}</span>{{ label }}</h2>
+          <span data-host>{{ site.host }}</span>
+        </div>
+        {% include number ~ ".html" %}
+      </section>
+      {% endif %}
+      {% endfor %}
+      {% endfor %}
+    </div>
+  </main>
+  <script>
+    // All switching is local to this comparison. The footers themselves are static.
+    const layout = document.getElementById('layout');
+    const palette = document.getElementById('palette');
+    const phone = document.getElementById('phone');
+    const sites = Array.from(palette.options).slice(1);
+    function update() {
+      const selected = document.querySelector('[data-design="' + layout.value + '"]');
+      palette.options[0].text = selected ? sites.find(site => site.value === selected.dataset.initial).text + ' (default)' : 'Mixed sites';
+      for (const example of document.querySelectorAll('[data-design]')) {
+        example.hidden = !!layout.value && example.dataset.design !== layout.value;
+        const key = palette.value || example.dataset.initial;
+        const index = sites.findIndex(option => option.value === key);
+        const next = sites[sites[index].dataset.nextIndex].dataset;
+        example.dataset.site = key;
+        for (const node of example.querySelectorAll('[data-host]')) node.textContent = sites[index].text;
+        for (const node of example.querySelectorAll('[data-next]')) node.href = next.url;
+        for (const node of example.querySelectorAll('[data-next-title]')) node.textContent = next.title;
+      }
+    }
+    layout.addEventListener('change', update);
+    palette.addEventListener('change', update);
+    phone.addEventListener('click', () => {
+      const narrow = document.querySelector('.examples').classList.toggle('narrow');
+      phone.setAttribute('aria-pressed', String(narrow));
+    });
+    update();
+  </script>
+  {% endif %}
+</body>
+</html>

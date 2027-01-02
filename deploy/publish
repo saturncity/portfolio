@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+host=${1:-amygdala}
+cargo fmt --all --check
+cargo clippy --locked --all-targets -- -D warnings
+cargo test --locked
+cargo run --locked -- package
+
+# Transfer a fresh, self-contained release. Never sync the repository or secrets.
+release=$(ssh "$host" 'mkdir -p ~/portfolio/releases && mktemp -d ~/portfolio/releases/XXXXXXXXXX')
+rsync -a --protect-args target/hosting/ "$host:$release/"
+ssh "$host" bash -s -- "$release" <<'REMOTE'
+set -euo pipefail
+cd "$1"
+docker compose config --quiet
+docker compose run --rm -T --no-deps web caddy validate --config /etc/caddy/Caddyfile </dev/null
+if [[ -s $HOME/.config/lenzj-portfolio/tunnel.token ]]; then
+  docker compose run -T --rm --no-deps tunnel tunnel --config /etc/cloudflared/config.yml ingress validate </dev/null
+  docker compose up -d --wait --wait-timeout 60 </dev/null
+else
+  docker compose up -d --wait --wait-timeout 60 web </dev/null
+  echo "Origin only. No portfolio tunnel token installed." >&2
+fi
+docker compose exec -T web sh < check-origin
+ln -sfnT "$PWD" "$HOME/portfolio/current"
+docker compose ps
+REMOTE

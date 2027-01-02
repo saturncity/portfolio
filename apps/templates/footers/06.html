@@ -1,0 +1,37 @@
+<footer class="pf pf06">
+  <a class="pf06-next" href="{{ next_url }}" data-next>
+    <span class="pf06-heading">
+      <span class="pf06-eyebrow">Up next</span>
+      <span class="pf06-title" data-next-title>{{ next_title }}</span>
+    </span>
+    <span class="pf06-arrow" aria-hidden="true">
+      <svg class="pf-icon" aria-hidden="true"><use href="#i-external"/></svg>
+    </span>
+  </a>
+
+  <div class="pf06-bar">
+    <div class="pf06-id">
+      <a class="pf06-name" href="{{ home_url }}">{{ person }}</a>
+      <span class="pf06-meta"><span data-host>{{ site.host }}</span> &middot; &copy; {{ year }}</span>
+    </div>
+
+    <div class="pf06-controls">
+      <nav class="pf06-nav" aria-label="Portfolio and social links">
+        <a class="pf06-dir" href="{{ home_url }}">
+          <svg class="pf-icon" aria-hidden="true"><use href="#i-grid"/></svg>
+          <span>All sites</span>
+        </a>
+        {% for label, icon, url in profiles %}
+        <a class="pf06-profile" {{ profile_link(url) }} aria-label="{{ label }}">
+          <svg class="pf-icon" aria-hidden="true"><use href="#i-{{ icon }}"/></svg>
+          <span>{{ label }}</span>
+        </a>
+        {% endfor %}
+      </nav>
+      <a class="pf06-top" href="#top" aria-label="Back to top">
+        <span>Top</span>
+        <svg class="pf-icon" aria-hidden="true"><use href="#i-up"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>

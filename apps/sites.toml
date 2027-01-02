@@ -1,0 +1,153 @@
+# Roots and their children appear in declaration order in the directory.
+
+[[sites]]
+key = "me"
+host = "lenzj.me"
+port = 3001
+title = "LENZJ.ME"
+blurb = "Network root and directory."
+template = "directory.html"
+deploy = true
+
+[sites.footer]
+paper = "#101412"
+ink = "#f3f6f4"
+muted = "#a7b1ac"
+line = "#303934"
+accent = "#59e6ae"
+on_accent = "#09281b"
+
+[[sites]]
+key = "scuba"
+parent = "me"
+host = "scuba.lenzj.me"
+port = 3002
+title = "SCUBA"
+blurb = "Dive logs, gear, underwater work."
+deploy = true
+
+[sites.footer]
+paper = "#062d3c"
+ink = "#effcff"
+muted = "#abcad4"
+line = "#275365"
+accent = "#62e2ed"
+on_accent = "#062b37"
+
+[[sites]]
+key = "safety"
+parent = "me"
+host = "safety.lenzj.me"
+port = 3003
+title = "SAFETY"
+blurb = "Safety practice and process."
+deploy = true
+
+[sites.footer]
+paper = "#fff6de"
+ink = "#332309"
+muted = "#715b34"
+line = "#e0cda4"
+accent = "#9e4600"
+on_accent = "#fff9eb"
+
+[[sites]]
+key = "theatre"
+parent = "me"
+host = "theatre.lenzj.me"
+port = 3004
+title = "THEATRE"
+blurb = "Stage management and production work."
+deploy = true
+
+[sites.footer]
+paper = "#300e1c"
+ink = "#fff0e9"
+muted = "#e7b5c4"
+line = "#643348"
+accent = "#ff92a6"
+on_accent = "#35071b"
+
+[[sites]]
+key = "dev"
+host = "lenzj.dev"
+port = 3005
+title = "LENZJ.DEV"
+blurb = "Technical root."
+deploy = true
+
+[sites.footer]
+paper = "#edf1fc"
+ink = "#141c35"
+muted = "#53617b"
+line = "#cdd5e7"
+accent = "#2d4ed3"
+on_accent = "#fff"
+
+[[sites]]
+key = "software"
+parent = "dev"
+host = "software.lenzj.dev"
+port = 3006
+title = "SOFTWARE"
+blurb = "Software projects and writing."
+deploy = true
+
+[sites.footer]
+paper = "#201938"
+ink = "#f7f4ff"
+muted = "#c2b6de"
+line = "#463b62"
+accent = "#bca4ff"
+on_accent = "#221641"
+
+[[sites]]
+key = "robotics"
+parent = "dev"
+host = "robotics.lenzj.dev"
+port = 3007
+title = "ROBOTICS"
+blurb = "Robotics and embedded work."
+deploy = true
+
+[sites.footer]
+paper = "#191c15"
+ink = "#f3f7ec"
+muted = "#b2bba6"
+line = "#394030"
+accent = "#c3f369"
+on_accent = "#19240d"
+
+[[sites]]
+key = "engineering"
+parent = "dev"
+host = "engineering.lenzj.dev"
+port = 3008
+title = "ENGINEERING"
+blurb = "Engineering notes and builds."
+deploy = true
+
+[sites.footer]
+paper = "#f1f2ed"
+ink = "#1c2524"
+muted = "#53605e"
+line = "#c6d0cc"
+accent = "#006856"
+on_accent = "#fff"
+
+# lenzj.art is served separately by Adobe Portfolio.
+[[sites]]
+key = "photography"
+host = "lenzj.art"
+port = 3009
+title = "Jason Aaren Lenz"
+blurb = "Selected photographs of performance, people and places by Jason Aaren Lenz."
+deploy = false
+
+[sites.footer]
+paper = "#f8f7f3"
+ink = "#1c1c19"
+muted = "#65645c"
+line = "#dad9d0"
+accent = "#b53c16"
+on_accent = "#fff"

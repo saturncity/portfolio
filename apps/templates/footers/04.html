@@ -1,0 +1,39 @@
+<footer class="pf pf04">
+  <div class="pf04-in">
+    <div class="pf04-rail">
+      <nav class="pf04-nav" aria-label="Portfolio navigation">
+        <a href="{{ home_url }}">
+          <svg class="pf-icon" aria-hidden="true"><use href="#i-grid"/></svg>
+          <span>All sites</span>
+        </a>
+        <a href="{{ next_url }}" data-next>
+          <span>Next · <span data-next-title>{{ next_title }}</span></span>
+          <svg class="pf-icon" aria-hidden="true"><use href="#i-right"/></svg>
+        </a>
+      </nav>
+      <div class="pf04-util">
+        <ul class="pf04-social" aria-label="Social links">
+          {% for label, icon, url in profiles %}
+          <li>
+            <a {{ profile_link(url) }}>
+              {{ label }}<svg class="pf-icon" aria-hidden="true"><use href="#i-external"/></svg>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+        <a class="pf04-top" href="#top" aria-label="Back to top">
+          <span>Top</span>
+          <svg class="pf-icon" aria-hidden="true"><use href="#i-up"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="pf04-stage">
+      <div class="pf04-meta">
+        <span data-host>{{ site.host }}</span>
+        <span class="pf04-copy">&copy; {{ year }}</span>
+      </div>
+      <a class="pf04-sig" href="{{ home_url }}">{{ person }}</a>
+    </div>
+  </div>
+</footer>

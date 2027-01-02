@@ -1,0 +1,20 @@
+<footer class="pf pf01">
+  <div class="pf01-bar">
+    <p>
+      {{ person }}
+      <small>© {{ year }}</small>
+    </p>
+    <a class="pf01-index" href="{{ home_url }}">
+      <svg class="pf-icon" aria-hidden="true"><use href="#i-grid"/></svg>
+      All sites
+    </a>
+    <nav aria-label="Social profiles">
+      {% for label, icon, url in profiles %}
+      <a {{ profile_link(url) }} aria-label="{{ label }}"><svg class="pf-icon" aria-hidden="true"><use href="#i-{{ icon }}"/></svg></a>
+      {% endfor %}
+    </nav>
+    <a class="pf01-top" href="#top" aria-label="Back to top">
+      <svg class="pf-icon" aria-hidden="true"><use href="#i-up"/></svg>
+    </a>
+  </div>
+</footer>

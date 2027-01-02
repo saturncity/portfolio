@@ -1,15 +1,9 @@
-# Dependencies
-node_modules
+# Generated files
+/target/
+/dist/
 
 # Local env files
 .env
-
-# Turbo
-.turbo
-
-# Build outputs
-dist
-.astro/
 
 # Misc
 .DS_Store
